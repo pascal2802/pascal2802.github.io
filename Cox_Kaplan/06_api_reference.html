@@ -1,0 +1,947 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="5. Validation Croisée : From-Scratch vs. Lifelines" href="05_validation_croisee.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>6. Référence de l’API Python - Cox &amp; Kaplan-Meier : Guide Didactique</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #2b5c8f;
+  --color-brand-content: #2b5c8f;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5c92cc;
+  --color-brand-content: #5c92cc;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5c92cc;
+  --color-brand-content: #5c92cc;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Cox & Kaplan-Meier : Guide Didactique</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Cox & Kaplan-Meier : Guide Didactique</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table des Matières</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_concepts_survie.html">1. Fondements de l’Analyse de Survie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_simulation_donnees.html">2. Simulation de Données Synthétiques Justifiées</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_kaplan_meier.html">3. L’Estimateur de Kaplan-Meier &amp; Formule de Greenwood</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_cox_hazard_ratio.html">4. Modèle de Cox, Vraisemblance Partielle &amp; Hazard Ratio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_validation_croisee.html">5. Validation Croisée : From-Scratch vs. Lifelines</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">6. Référence de l’API Python</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/06_api_reference.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="reference-de-l-api-python">
+<h1>6. Référence de l’API Python<a class="headerlink" href="#reference-de-l-api-python" title="Link to this heading">¶</a></h1>
+<p>Documentation complète des modules, classes et fonctions du package <code class="docutils literal notranslate"><span class="pre">cox_km</span></code>.</p>
+<hr class="docutils" />
+<section id="module-cox_km.data_generators">
+<span id="module-data-generators"></span><h2>Module <code class="docutils literal notranslate"><span class="pre">data_generators</span></code><a class="headerlink" href="#module-cox_km.data_generators" title="Link to this heading">¶</a></h2>
+<p>Générateurs de données synthétiques de survie pour l’analyse de Kaplan-Meier et de Cox.</p>
+<p>Ce module implémente la méthode d’inversion de la fonction de hasard cumulé sous
+l’hypothèse des risques proportionnels de Cox (Bender, Augustin &amp; Blettner, 2005).</p>
+<section id="formule-fondamentale">
+<h3>Formule fondamentale<a class="headerlink" href="#formule-fondamentale" title="Link to this heading">¶</a></h3>
+<p>Pour un modèle de Cox : λ(t | X) = λ₀(t) * exp(Xβ)
+avec un risque de base de Weibull : λ₀(t) = λ * ρ * t^(ρ - 1)
+La fonction de hasard cumulé de base est : Λ₀(t) = λ * t^ρ
+Le temps d’événement théorique T pour une variable uniforme U ~ U(0, 1) est :</p>
+<blockquote>
+<div><p>T = ( -log(U) / (λ * exp(Xβ)) )^(1 / ρ)</p>
+</div></blockquote>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cox_km.data_generators.</span></span><span class="sig-name descname"><span class="pre">SimulationMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">true_beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">true_hazard_ratios</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline_weibull_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline_weibull_shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censoring_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cox_km/data_generators.html#SimulationMetadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Métadonnées associées à une simulation de données de survie.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata.true_beta">
+<span class="sig-name descname"><span class="pre">true_beta</span></span><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata.true_beta" title="Link to this definition">¶</a></dt>
+<dd><p>Dictionnaire des vrais coefficients β théoriques.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata.true_hazard_ratios">
+<span class="sig-name descname"><span class="pre">true_hazard_ratios</span></span><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata.true_hazard_ratios" title="Link to this definition">¶</a></dt>
+<dd><p>Dictionnaire des vrais Hazard Ratios théoriques exp(β).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata.baseline_weibull_scale">
+<span class="sig-name descname"><span class="pre">baseline_weibull_scale</span></span><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata.baseline_weibull_scale" title="Link to this definition">¶</a></dt>
+<dd><p>Paramètre d’échelle λ de la loi de base.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata.baseline_weibull_shape">
+<span class="sig-name descname"><span class="pre">baseline_weibull_shape</span></span><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata.baseline_weibull_shape" title="Link to this definition">¶</a></dt>
+<dd><p>Paramètre de forme ρ de la loi de base.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata.censoring_rate">
+<span class="sig-name descname"><span class="pre">censoring_rate</span></span><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata.censoring_rate" title="Link to this definition">¶</a></dt>
+<dd><p>Pourcentage d’individus censurés dans l’échantillon généré.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.data_generators.SimulationMetadata.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#cox_km.data_generators.SimulationMetadata.description" title="Link to this definition">¶</a></dt>
+<dd><p>Descriptif métier du jeu de données.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.data_generators.generate_clinical_trial_data">
+<span class="sig-prename descclassname"><span class="pre">cox_km.data_generators.</span></span><span class="sig-name descname"><span class="pre">generate_clinical_trial_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">250</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">DataFrame</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata" title="cox_km.data_generators.SimulationMetadata"><span class="pre">SimulationMetadata</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/cox_km/data_generators.html#generate_clinical_trial_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.data_generators.generate_clinical_trial_data" title="Link to this definition">¶</a></dt>
+<dd><p>Génère une cohorte synthétique d’essai clinique en oncologie.</p>
+<section id="scenario-metier">
+<h3>Scénario métier :<a class="headerlink" href="#scenario-metier" title="Link to this heading">¶</a></h3>
+<p>Comparaison d’un nouveau traitement anticancéreux (treatment=1) par rapport
+au standard de soins (treatment=0) chez des patients atteints de cancer.
+Covariables :
+- treatment : binaire (0: Standard, 1: Nouveau) -&gt; HR théorique = 0.50 (protection forte)
+- age_centered : âge centré à 60 ans (/10 ans) -&gt; HR théorique = 1.40 (+40% par dizaine)
+- tumor_stage : stade tumoral (1, 2, 3) -&gt; HR théorique = 1.60 (+60% par stade)</p>
+<dl class="field-list simple">
+<dt class="field-odd">param n_samples<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Nombre de patients (défaut: 250).</p>
+</dd>
+<dt class="field-even">param seed<span class="colon">:</span></dt>
+<dd class="field-even"><p>Graine aléatoire pour reproductibilité.</p>
+</dd>
+<dt class="field-odd">returns<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>DataFrame contenant [patient_id, treatment, age, age_centered,
+tumor_stage, duration, event]</p></li>
+<li><p>Métadonnées contenant les vrais coefficients et Hazard Ratios théoriques.</p></li>
+</ul>
+</dd>
+<dt class="field-even">rtype<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[pd.DataFrame, SimulationMetadata]</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.data_generators.generate_industrial_reliability_data">
+<span class="sig-prename descclassname"><span class="pre">cox_km.data_generators.</span></span><span class="sig-name descname"><span class="pre">generate_industrial_reliability_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">123</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">DataFrame</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata" title="cox_km.data_generators.SimulationMetadata"><span class="pre">SimulationMetadata</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/cox_km/data_generators.html#generate_industrial_reliability_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.data_generators.generate_industrial_reliability_data" title="Link to this definition">¶</a></dt>
+<dd><p>Génère une cohorte synthétique de défaillance de composants industriels (turbomachines).</p>
+<section id="id1">
+<h3>Scénario métier :<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>Suivi de la durée de vie (en heures de fonctionnement) de roulements à billes
+soumis à des contraintes opérationnelles variables.
+Covariables :
+- stress_level : niveau de charge mécanique (centré réduit) -&gt; HR = 1.80
+- temperature_celsius : température de fonctionnement -&gt; HR = 1.50 par 10°C
+- synthetic_lubricant : lubrifiant synthétique (1) vs minéral (0) -&gt; HR = 0.45 (-55%)</p>
+<dl class="field-list simple">
+<dt class="field-odd">param n_samples<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Nombre d’équipements suivis (défaut: 300).</p>
+</dd>
+<dt class="field-even">param seed<span class="colon">:</span></dt>
+<dd class="field-even"><p>Graine aléatoire pour reproductibilité.</p>
+</dd>
+<dt class="field-odd">returns<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>DataFrame contenant [machine_id, stress_level, temperature_celsius,
+temp_centered, synthetic_lubricant, duration_hours, event]</p></li>
+<li><p>Métadonnées contenant les vrais coefficients et Hazard Ratios théoriques.</p></li>
+</ul>
+</dd>
+<dt class="field-even">rtype<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[pd.DataFrame, SimulationMetadata]</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.data_generators.simulate_cox_weibull">
+<span class="sig-prename descclassname"><span class="pre">cox_km.data_generators.</span></span><span class="sig-name descname"><span class="pre">simulate_cox_weibull</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weibull_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weibull_shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_followup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">36.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_censor_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Generator</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/cox_km/data_generators.html#simulate_cox_weibull"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.data_generators.simulate_cox_weibull" title="Link to this definition">¶</a></dt>
+<dd><p>Simule des temps d’événement et indicateurs de censure selon un modèle de Cox Weibull.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x_matrix</strong> – Matrice des covariables (n_samples, n_features).</p></li>
+<li><p><strong>beta</strong> – Vecteur des coefficients du modèle de Cox (n_features,).</p></li>
+<li><p><strong>weibull_scale</strong> – Paramètre d’échelle λ &gt; 0 de la distribution de base.</p></li>
+<li><p><strong>weibull_shape</strong> – Paramètre de forme ρ &gt; 0 de la distribution de base.
+- ρ = 1 correspond à une loi exponentielle (taux de risque constant).
+- ρ &gt; 1 correspond à un risque augmentant avec le temps (usure, vieillissement).
+- ρ &lt; 1 correspond à un risque diminuant avec le temps.</p></li>
+<li><p><strong>max_followup</strong> – Temps maximal de suivi (censure administrative T_max).</p></li>
+<li><p><strong>random_censor_rate</strong> – Intensité de la censure aléatoire (perdus de vue / maintenance).</p></li>
+<li><p><strong>random_state</strong> – Graine aléatoire ou générateur NumPy pour reproductibilité.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>durations: Temps observés Y = min(T, C_admin, C_alea).</p></li>
+<li><p>events: Indicateur d’événement observed (1 si T &lt;= C, 0 sinon).</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[np.ndarray, np.ndarray]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<hr class="docutils" />
+<section id="module-cox_km.kaplan_meier">
+<span id="module-kaplan-meier"></span><h2>Module <code class="docutils literal notranslate"><span class="pre">kaplan_meier</span></code><a class="headerlink" href="#module-cox_km.kaplan_meier" title="Link to this heading">¶</a></h2>
+<p>Estimateur non paramétrique de Kaplan-Meier, formule de Greenwood et test du Log-Rank.</p>
+<p>Ce module implémente de manière didactique et pas à pas :
+1. La décomposition de la table de survie (at-risk, events, censored).
+2. La probabilité conditionnelle et la fonction de survie S(t) = ∏ (1 - d_i / n_i).
+3. La formule de Greenwood pour la variance asymptotique de S(t).
+4. Les intervalles de confiance à (1 - α)% (linéaire et transformation log-log).
+5. Le test du Log-Rank (Mantel-Cox) comparant deux fonctions de survie.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.KaplanMeierEstimator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cox_km.kaplan_meier.</span></span><span class="sig-name descname"><span class="pre">KaplanMeierEstimator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'log-log'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cox_km/kaplan_meier.html#KaplanMeierEstimator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.kaplan_meier.KaplanMeierEstimator" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Estimateur non paramétrique de Kaplan-Meier avec variance de Greenwood.</p>
+<section id="exemple-didactique">
+<h3>Exemple didactique :<a class="headerlink" href="#exemple-didactique" title="Link to this heading">¶</a></h3>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">km</span> <span class="o">=</span> <span class="n">KaplanMeierEstimator</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">km</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">durations</span><span class="o">=</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="n">events</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">km</span><span class="o">.</span><span class="n">survival_table_</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.KaplanMeierEstimator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'log-log'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cox_km/kaplan_meier.html#KaplanMeierEstimator.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.kaplan_meier.KaplanMeierEstimator.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialise l’estimateur de Kaplan-Meier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> – Seuil de risque pour l’intervalle de confiance (défaut: 0.05 pour 95%).</p></li>
+<li><p><strong>conf_type</strong> – Type d’intervalle de confiance (‘log-log’ ou ‘linear’).
+- ‘log-log’ : Transformation de Kalbfleisch &amp; Prentice bornée dans ]0, 1[.
+- ‘linear’ : Intervalle standard S(t) ± z * SE(S(t)).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.KaplanMeierEstimator.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">durations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'KM_estimate'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator" title="cox_km.kaplan_meier.KaplanMeierEstimator"><span class="pre">KaplanMeierEstimator</span></a></span></span><a class="reference internal" href="_modules/cox_km/kaplan_meier.html#KaplanMeierEstimator.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.kaplan_meier.KaplanMeierEstimator.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Ajuste l’estimateur de Kaplan-Meier sur les données de survie observées.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>durations</strong> – Vecteur des temps observés Y_i = min(T_i, C_i) &gt;= 0.</p></li>
+<li><p><strong>events</strong> – Indicateur binaire d’événement δ_i (1 si événement observé, 0 si censuré).</p></li>
+<li><p><strong>label</strong> – Nom de la courbe de survie pour les résultats.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>L’instance ajustée.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator" title="cox_km.kaplan_meier.KaplanMeierEstimator">KaplanMeierEstimator</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.KaplanMeierEstimator.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">times</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/cox_km/kaplan_meier.html#KaplanMeierEstimator.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.kaplan_meier.KaplanMeierEstimator.predict" title="Link to this definition">¶</a></dt>
+<dd><p>Évalue la probabilité de survie S(t) aux temps demandés (fonction en escalier).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>times</strong> – Temps où évaluer la fonction de survie S(t).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Probabilités de survie S(t) correspondantes.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cox_km.kaplan_meier.</span></span><span class="sig-name descname"><span class="pre">LogRankResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">test_statistic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">degrees_of_freedom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_B</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_B</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cox_km/kaplan_meier.html#LogRankResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Résultat du test du Log-Rank comparant deux groupes.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.test_statistic">
+<span class="sig-name descname"><span class="pre">test_statistic</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.test_statistic" title="Link to this definition">¶</a></dt>
+<dd><p>Statistique du test χ² (1 degré de liberté).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.p_value">
+<span class="sig-name descname"><span class="pre">p_value</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.p_value" title="Link to this definition">¶</a></dt>
+<dd><p>Valeur p associée sous H₀ : S_A(t) = S_B(t).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.degrees_of_freedom">
+<span class="sig-name descname"><span class="pre">degrees_of_freedom</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.degrees_of_freedom" title="Link to this definition">¶</a></dt>
+<dd><p>Nombre de degrés de liberté (1 pour 2 groupes).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.observed_A">
+<span class="sig-name descname"><span class="pre">observed_A</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.observed_A" title="Link to this definition">¶</a></dt>
+<dd><p>Nombre total d’événements observés dans le groupe A.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.expected_A">
+<span class="sig-name descname"><span class="pre">expected_A</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.expected_A" title="Link to this definition">¶</a></dt>
+<dd><p>Nombre total d’événements attendus dans le groupe A sous H₀.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.observed_B">
+<span class="sig-name descname"><span class="pre">observed_B</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.observed_B" title="Link to this definition">¶</a></dt>
+<dd><p>Nombre total d’événements observés dans le groupe B.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.LogRankResult.expected_B">
+<span class="sig-name descname"><span class="pre">expected_B</span></span><a class="headerlink" href="#cox_km.kaplan_meier.LogRankResult.expected_B" title="Link to this definition">¶</a></dt>
+<dd><p>Nombre total d’événements attendus dans le groupe B sous H₀.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.kaplan_meier.log_rank_test">
+<span class="sig-prename descclassname"><span class="pre">cox_km.kaplan_meier.</span></span><span class="sig-name descname"><span class="pre">log_rank_test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">durations_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events_A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">durations_B</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Series</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events_B</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Series</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult" title="cox_km.kaplan_meier.LogRankResult"><span class="pre">LogRankResult</span></a></span></span><a class="reference internal" href="_modules/cox_km/kaplan_meier.html#log_rank_test"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.kaplan_meier.log_rank_test" title="Link to this definition">¶</a></dt>
+<dd><p>Effectue le test du Log-Rank (Mantel-Cox) comparant deux groupes de survie.</p>
+<section id="hypotheses">
+<h3>Hypothèses<a class="headerlink" href="#hypotheses" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>H₀ : Les fonctions de survie des deux groupes sont identiques (S_A(t) = S_B(t)).</p></li>
+<li><p>H₁ : Les fonctions de survie diffèrent.</p></li>
+</ul>
+</section>
+<section id="methode">
+<h3>Méthode<a class="headerlink" href="#methode" title="Link to this heading">¶</a></h3>
+<p>À chaque temps unique d’événement t_i où d_i = d_1i + d_2i &gt; 0 :</p>
+<ul class="simple">
+<li><p>Espérance sous H₀ dans le groupe 1 : E_1i = n_1i * (d_i / n_i)</p></li>
+<li><p>Variance sous loi hypergéométrique :
+V_1i = (n_1i * n_2i * d_i * (n_i - d_i)) / (n_i² * (n_i - 1))</p></li>
+</ul>
+<p>Statistique de test :
+χ² = (∑ (d_1i - E_1i))² / (∑ V_1i) ~ χ²(1 degré de liberté)</p>
+<dl class="field-list simple">
+<dt class="field-odd">param durations_A<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Durées observées dans le groupe A.</p>
+</dd>
+<dt class="field-even">param events_A<span class="colon">:</span></dt>
+<dd class="field-even"><p>Indicateurs d’événements dans le groupe A.</p>
+</dd>
+<dt class="field-odd">param durations_B<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Durées observées dans le groupe B.</p>
+</dd>
+<dt class="field-even">param events_B<span class="colon">:</span></dt>
+<dd class="field-even"><p>Indicateurs d’événements dans le groupe B.</p>
+</dd>
+<dt class="field-odd">returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Statistique χ², p-valeur, événements observés et attendus.</p>
+</dd>
+<dt class="field-even">rtype<span class="colon">:</span></dt>
+<dd class="field-even"><p>LogRankResult</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+</section>
+<hr class="docutils" />
+<section id="module-cox_km.cox_ph">
+<span id="module-cox-ph"></span><h2>Module <code class="docutils literal notranslate"><span class="pre">cox_ph</span></code><a class="headerlink" href="#module-cox_km.cox_ph" title="Link to this heading">¶</a></h2>
+<p>Modèle de Cox à risques proportionnels (Cox Proportional Hazards) et Hazard Ratio.</p>
+<p>Ce module implémente de manière didactique et pas à pas :
+1. La log-vraisemblance partielle de Breslow pour les données censurées avec ex æquo.
+2. Le vecteur score (gradient) et la matrice d’information observée (Hessienne).
+3. L’algorithme d’optimisation itératif de Newton-Raphson.
+4. L’inversion de la matrice d’information pour extraire les erreurs-types asymptotiques.
+5. Le calcul des Hazard Ratios (HR = exp(β)) et de leurs intervalles de confiance à (1 - α)%.
+6. Le test de Wald (statistique z et p-valeur) et le test du rapport de vraisemblance.
+7. L’estimateur de Breslow de la fonction de hasard cumulé de base Λ₀(t) et de survie S₀(t).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cox_km.cox_ph.CoxPHFitter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cox_km.cox_ph.</span></span><span class="sig-name descname"><span class="pre">CoxPHFitter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_halving</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cox_km/cox_ph.html#CoxPHFitter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.cox_ph.CoxPHFitter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Modèle à risques proportionnels de Cox ajusté par vraisemblance partielle de Breslow.</p>
+<section id="exemple-didactique">
+<h3>Exemple didactique :<a class="headerlink" href="#exemple-didactique" title="Link to this heading">¶</a></h3>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cph</span> <span class="o">=</span> <span class="n">CoxPHFitter</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cph</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">duration_col</span><span class="o">=</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">event_col</span><span class="o">=</span><span class="s2">"event"</span><span class="p">,</span> <span class="n">formula</span><span class="o">=</span><span class="p">[</span><span class="s2">"treatment"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">cph</span><span class="o">.</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.cox_ph.CoxPHFitter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-07</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_halving</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cox_km/cox_ph.html#CoxPHFitter.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.cox_ph.CoxPHFitter.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialise le modèle de Cox.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> – Seuil de risque pour les intervalles de confiance (défaut: 0.05 pour 95%).</p></li>
+<li><p><strong>max_iter</strong> – Nombre maximal d’itérations de Newton-Raphson.</p></li>
+<li><p><strong>tol</strong> – Tolérance de convergence sur la norme infinie du pas ||Δβ||_∞.</p></li>
+<li><p><strong>step_halving</strong> – Active la réduction de pas si la log-vraisemblance décroît.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.cox_ph.CoxPHFitter.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration_col</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_col</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formula</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter" title="cox_km.cox_ph.CoxPHFitter"><span class="pre">CoxPHFitter</span></a></span></span><a class="reference internal" href="_modules/cox_km/cox_ph.html#CoxPHFitter.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.cox_ph.CoxPHFitter.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Ajuste le modèle de Cox sur un DataFrame par descente de Newton-Raphson.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> – DataFrame contenant les covariables, durées et événements.</p></li>
+<li><p><strong>duration_col</strong> – Nom de la colonne des durées observées Y_i &gt;= 0.</p></li>
+<li><p><strong>event_col</strong> – Nom de la colonne des événements binaires δ_i ∈ {0, 1}.</p></li>
+<li><p><strong>formula</strong> – Liste des colonnes covariables à inclure. Si None, toutes les colonnes
+autres que duration_col et event_col sont utilisées.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>L’instance ajustée.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter" title="cox_km.cox_ph.CoxPHFitter">CoxPHFitter</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.cox_ph.CoxPHFitter.predict_partial_hazard">
+<span class="sig-name descname"><span class="pre">predict_partial_hazard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/cox_km/cox_ph.html#CoxPHFitter.predict_partial_hazard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.cox_ph.CoxPHFitter.predict_partial_hazard" title="Link to this definition">¶</a></dt>
+<dd><p>Calcule le risque relatif exp(Xβ) pour de nouveaux individus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> – DataFrame contenant les colonnes de covariables.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Risque partiel exp(Xβ) pour chaque ligne.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cox_km.cox_ph.CoxPHFitter.predict_survival_function">
+<span class="sig-name descname"><span class="pre">predict_survival_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/cox_km/cox_ph.html#CoxPHFitter.predict_survival_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.cox_ph.CoxPHFitter.predict_survival_function" title="Link to this definition">¶</a></dt>
+<dd><p>Prédit la courbe de survie S(t | X) = S₀(t)^exp(Xβ) pour de nouveaux individus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> – DataFrame contenant les covariables des individus à prédire.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Table des probabilités de survie (index = temps, colonnes = individus).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</dd></dl>
+
+</section>
+<hr class="docutils" />
+<section id="module-cox_km.plots">
+<span id="module-plots"></span><h2>Module <code class="docutils literal notranslate"><span class="pre">plots</span></code><a class="headerlink" href="#module-cox_km.plots" title="Link to this heading">¶</a></h2>
+<p>Visualisations graphiques pédagogiques pour l’analyse de survie.</p>
+<p>Ce module fournit des fonctions prêtes à l’emploi avec Matplotlib pour :
+1. Tracer des courbes de survie de Kaplan-Meier en escalier avec bandes de confiance de Greenwood.
+2. Représenter les temps de censure sous forme de marqueurs (+) le long de la courbe.
+3. Comparer plusieurs groupes (avec affichage de la p-valeur du Log-Rank).
+4. Tracer un Forest Plot des Hazard Ratios avec leurs intervalles de confiance à 95%.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.plots.plot_hazard_ratios_forest">
+<span class="sig-prename descclassname"><span class="pre">cox_km.plots.</span></span><span class="sig-name descname"><span class="pre">plot_hazard_ratios_forest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter" title="cox_km.cox_ph.CoxPHFitter"><span class="pre">CoxPHFitter</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Axes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Forest</span> <span class="pre">Plot</span> <span class="pre">des</span> <span class="pre">Hazard</span> <span class="pre">Ratios</span> <span class="pre">(Modèle</span> <span class="pre">de</span> <span class="pre">Cox)'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Axes</span></span></span><a class="reference internal" href="_modules/cox_km/plots.html#plot_hazard_ratios_forest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.plots.plot_hazard_ratios_forest" title="Link to this definition">¶</a></dt>
+<dd><p>Trace un Forest Plot des Hazard Ratios avec leurs intervalles de confiance à 95%.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – Instance ajustée de CoxPHFitter.</p></li>
+<li><p><strong>ax</strong> – Axe Matplotlib cible.</p></li>
+<li><p><strong>title</strong> – Titre du graphique.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>L’axe Matplotlib contenant le Forest Plot.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Axes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.plots.plot_kaplan_meier">
+<span class="sig-prename descclassname"><span class="pre">cox_km.plots.</span></span><span class="sig-name descname"><span class="pre">plot_kaplan_meier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator" title="cox_km.kaplan_meier.KaplanMeierEstimator"><span class="pre">KaplanMeierEstimator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Axes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ci_show</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_censors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'#1f77b4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Survie</span> <span class="pre">Kaplan-Meier'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Courbe</span> <span class="pre">de</span> <span class="pre">Survie</span> <span class="pre">de</span> <span class="pre">Kaplan-Meier'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Axes</span></span></span><a class="reference internal" href="_modules/cox_km/plots.html#plot_kaplan_meier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.plots.plot_kaplan_meier" title="Link to this definition">¶</a></dt>
+<dd><p>Trace une courbe de survie de Kaplan-Meier avec bande de confiance et marqueurs de censure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>estimator</strong> – Instance ajustée de KaplanMeierEstimator.</p></li>
+<li><p><strong>ax</strong> – Axe Matplotlib cible. Si None, une nouvelle figure est créée.</p></li>
+<li><p><strong>ci_show</strong> – Affiche ou non la bande de confiance ombragée à (1 - α)%.</p></li>
+<li><p><strong>show_censors</strong> – Marque les individus censurés par des croix ‘+’ sur la courbe.</p></li>
+<li><p><strong>color</strong> – Couleur principale de la courbe.</p></li>
+<li><p><strong>label</strong> – Libellé de la courbe dans la légende.</p></li>
+<li><p><strong>title</strong> – Titre du graphique.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>L’axe Matplotlib contenant le tracé.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Axes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cox_km.plots.plot_survival_comparison">
+<span class="sig-prename descclassname"><span class="pre">cox_km.plots.</span></span><span class="sig-name descname"><span class="pre">plot_survival_comparison</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator" title="cox_km.kaplan_meier.KaplanMeierEstimator"><span class="pre">KaplanMeierEstimator</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logrank_result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult" title="cox_km.kaplan_meier.LogRankResult"><span class="pre">LogRankResult</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Axes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Comparaison</span> <span class="pre">des</span> <span class="pre">courbes</span> <span class="pre">de</span> <span class="pre">survie'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Axes</span></span></span><a class="reference internal" href="_modules/cox_km/plots.html#plot_survival_comparison"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cox_km.plots.plot_survival_comparison" title="Link to this definition">¶</a></dt>
+<dd><p>Trace et compare plusieurs estimateurs de Kaplan-Meier sur le même repère.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>estimators</strong> – Dictionnaire {nom_groupe: KaplanMeierEstimator}.</p></li>
+<li><p><strong>logrank_result</strong> – Résultat optionnel du test du Log-Rank à afficher en encadré.</p></li>
+<li><p><strong>ax</strong> – Axe Matplotlib cible.</p></li>
+<li><p><strong>title</strong> – Titre du graphique.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>L’axe Matplotlib contenant le tracé.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Axes</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="05_validation_croisee.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">5. Validation Croisée : From-Scratch vs. Lifelines</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Équipe R&amp;D Proba Stat
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">6. Référence de l’API Python</a><ul>
+<li><a class="reference internal" href="#module-cox_km.data_generators">Module <code class="docutils literal notranslate"><span class="pre">data_generators</span></code></a><ul>
+<li><a class="reference internal" href="#formule-fondamentale">Formule fondamentale</a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata.true_beta"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata.true_beta</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata.true_hazard_ratios"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata.true_hazard_ratios</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata.baseline_weibull_scale"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata.baseline_weibull_scale</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata.baseline_weibull_shape"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata.baseline_weibull_shape</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata.censoring_rate"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata.censoring_rate</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.SimulationMetadata.description"><code class="docutils literal notranslate"><span class="pre">SimulationMetadata.description</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cox_km.data_generators.generate_clinical_trial_data"><code class="docutils literal notranslate"><span class="pre">generate_clinical_trial_data()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.generate_industrial_reliability_data"><code class="docutils literal notranslate"><span class="pre">generate_industrial_reliability_data()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.data_generators.simulate_cox_weibull"><code class="docutils literal notranslate"><span class="pre">simulate_cox_weibull()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-cox_km.kaplan_meier">Module <code class="docutils literal notranslate"><span class="pre">kaplan_meier</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator"><code class="docutils literal notranslate"><span class="pre">KaplanMeierEstimator</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator.__init__"><code class="docutils literal notranslate"><span class="pre">KaplanMeierEstimator.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator.fit"><code class="docutils literal notranslate"><span class="pre">KaplanMeierEstimator.fit()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.KaplanMeierEstimator.predict"><code class="docutils literal notranslate"><span class="pre">KaplanMeierEstimator.predict()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult"><code class="docutils literal notranslate"><span class="pre">LogRankResult</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.test_statistic"><code class="docutils literal notranslate"><span class="pre">LogRankResult.test_statistic</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.p_value"><code class="docutils literal notranslate"><span class="pre">LogRankResult.p_value</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">LogRankResult.degrees_of_freedom</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.observed_A"><code class="docutils literal notranslate"><span class="pre">LogRankResult.observed_A</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.expected_A"><code class="docutils literal notranslate"><span class="pre">LogRankResult.expected_A</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.observed_B"><code class="docutils literal notranslate"><span class="pre">LogRankResult.observed_B</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.LogRankResult.expected_B"><code class="docutils literal notranslate"><span class="pre">LogRankResult.expected_B</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cox_km.kaplan_meier.log_rank_test"><code class="docutils literal notranslate"><span class="pre">log_rank_test()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-cox_km.cox_ph">Module <code class="docutils literal notranslate"><span class="pre">cox_ph</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter"><code class="docutils literal notranslate"><span class="pre">CoxPHFitter</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter.__init__"><code class="docutils literal notranslate"><span class="pre">CoxPHFitter.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter.fit"><code class="docutils literal notranslate"><span class="pre">CoxPHFitter.fit()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter.predict_partial_hazard"><code class="docutils literal notranslate"><span class="pre">CoxPHFitter.predict_partial_hazard()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.cox_ph.CoxPHFitter.predict_survival_function"><code class="docutils literal notranslate"><span class="pre">CoxPHFitter.predict_survival_function()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-cox_km.plots">Module <code class="docutils literal notranslate"><span class="pre">plots</span></code></a><ul>
+<li><a class="reference internal" href="#cox_km.plots.plot_hazard_ratios_forest"><code class="docutils literal notranslate"><span class="pre">plot_hazard_ratios_forest()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.plots.plot_kaplan_meier"><code class="docutils literal notranslate"><span class="pre">plot_kaplan_meier()</span></code></a></li>
+<li><a class="reference internal" href="#cox_km.plots.plot_survival_comparison"><code class="docutils literal notranslate"><span class="pre">plot_survival_comparison()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=38b66d78"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

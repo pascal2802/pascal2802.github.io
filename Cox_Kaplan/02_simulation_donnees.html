@@ -1,0 +1,725 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="3. L’Estimateur de Kaplan-Meier &amp; Formule de Greenwood" href="03_kaplan_meier.html"><link rel="prev" title="1. Fondements de l’Analyse de Survie" href="01_concepts_survie.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>2. Simulation de Données Synthétiques Justifiées - Cox &amp; Kaplan-Meier : Guide Didactique</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #2b5c8f;
+  --color-brand-content: #2b5c8f;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5c92cc;
+  --color-brand-content: #5c92cc;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5c92cc;
+  --color-brand-content: #5c92cc;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Cox & Kaplan-Meier : Guide Didactique</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Cox & Kaplan-Meier : Guide Didactique</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table des Matières</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_concepts_survie.html">1. Fondements de l’Analyse de Survie</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">2. Simulation de Données Synthétiques Justifiées</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_kaplan_meier.html">3. L’Estimateur de Kaplan-Meier &amp; Formule de Greenwood</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_cox_hazard_ratio.html">4. Modèle de Cox, Vraisemblance Partielle &amp; Hazard Ratio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_validation_croisee.html">5. Validation Croisée : From-Scratch vs. Lifelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_api_reference.html">6. Référence de l’API Python</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/02_simulation_donnees.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="simulation-de-donnees-synthetiques-justifiees">
+<h1>2. Simulation de Données Synthétiques Justifiées<a class="headerlink" href="#simulation-de-donnees-synthetiques-justifiees" title="Link to this heading">¶</a></h1>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 mb-4 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-text-center docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+📓 Jupyter Notebook</div>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/0f0dbe68976658d1992dbc7d65c34466/02_simulation_donnees.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Télécharger</span> <span class="pre">02_simulation_donnees.ipynb</span></code></a></p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-text-center docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+🐍 Script Python</div>
+<p class="sd-card-text"><a class="reference download internal" download="" href="_downloads/4bd0b272372d8f524c093057e581bdf8/02_simulation_donnees.py"><code class="xref download docutils literal notranslate"><span class="pre">Télécharger</span> <span class="pre">02_simulation_donnees.py</span></code></a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Pour enseigner et valider empiriquement des modèles statistiques, il est primordial de disposer de données où la <strong>vérité terrain</strong> (<em>ground truth</em>) est rigoureusement connue.</p>
+<hr class="docutils" />
+<section id="fondement-theorique-methode-d-inversion-de-bender-et-al-2005">
+<h2>Fondement Théorique : Méthode d’Inversion de Bender et al. (2005)<a class="headerlink" href="#fondement-theorique-methode-d-inversion-de-bender-et-al-2005" title="Link to this heading">¶</a></h2>
+<p>Sous le modèle à risques proportionnels de Cox :</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\lambda(t \mid X) = \lambda_0(t) \exp(X\beta)\]</div>
+</div>
+<p>La fonction de hasard cumulé conditionnelle s’écrit :</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\Lambda(t \mid X) = \Lambda_0(t) \exp(X\beta)\]</div>
+</div>
+<p>Par le théorème de la transformation intégrale de probabilité, si <span class="math notranslate nohighlight">\(T\)</span> admet pour fonction de survie <span class="math notranslate nohighlight">\(S(t \mid X)\)</span>, alors <span class="math notranslate nohighlight">\(U = S(T \mid X) \sim \mathcal{U}(0, 1)\)</span> :</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\exp\left(-\Lambda_0(T) \exp(X\beta)\right) = U \implies \Lambda_0(T) = -\frac{\log(U)}{\exp(X\beta)}\]</div>
+</div>
+<p>En inversant la fonction de hasard cumulé de base <span class="math notranslate nohighlight">\(\Lambda_0\)</span> :</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[T = \Lambda_0^{-1}\left( -\frac{\log(U)}{\exp(X\beta)} \right)\]</div>
+</div>
+<section id="choix-de-la-loi-de-base-de-weibull">
+<h3>Choix de la Loi de Base de Weibull<a class="headerlink" href="#choix-de-la-loi-de-base-de-weibull" title="Link to this heading">¶</a></h3>
+<p>Pour une loi de Weibull de paramètre d’échelle <span class="math notranslate nohighlight">\(\lambda &gt; 0\)</span> et de forme <span class="math notranslate nohighlight">\(\rho &gt; 0\)</span> :</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\lambda_0(t) = \lambda \rho t^{\rho - 1}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Lambda_0(t) = \lambda t^\rho \implies \Lambda_0^{-1}(y) = \left( \frac{y}{\lambda} \right)^{1/\rho}\)</span></p></li>
+</ul>
+<p>La formule exacte de simulation d’un temps d’événement théorique est donc :</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[T = \left( -\frac{\log(U)}{\lambda \exp(X\beta)} \right)^{1/\rho}, \quad U \sim \mathcal{U}(0, 1)\]</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Cette méthode garantit que <strong>l’hypothèse des risques proportionnels est exactement respectée</strong> et que le vrai Hazard Ratio d’une covariable <span class="math notranslate nohighlight">\(k\)</span> vaut rigoureusement <span class="math notranslate nohighlight">\(\operatorname{HR}_k = \exp(\beta_k)\)</span>.</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="scenario-1-essai-clinique-en-oncologie">
+<h2>Scénario 1 : Essai Clinique en Oncologie<a class="headerlink" href="#scenario-1-essai-clinique-en-oncologie" title="Link to this heading">¶</a></h2>
+<p>Dans cet essai clinique (<span class="math notranslate nohighlight">\(N=250\)</span>), nous comparons un <strong>nouveau traitement</strong> expérimental au traitement de référence :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">treatment</span></code> (0 ou 1) : <span class="math notranslate nohighlight">\(\beta = \log(0.50) \approx -0.693\)</span> <span class="math notranslate nohighlight">\(\implies\)</span> <strong><span class="math notranslate nohighlight">\(\operatorname{HR} = 0.50\)</span></strong> (réduction de 50% du risque de récidive/décès).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">age_centered</span></code> (âge centré à 60 ans par dizaine) : <span class="math notranslate nohighlight">\(\beta = \log(1.40) \approx 0.336\)</span> <span class="math notranslate nohighlight">\(\implies\)</span> <strong><span class="math notranslate nohighlight">\(\operatorname{HR} = 1.40\)</span></strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tumor_stage</span></code> (stade 1, 2, 3) : <span class="math notranslate nohighlight">\(\beta = \log(1.60) \approx 0.470\)</span> <span class="math notranslate nohighlight">\(\implies\)</span> <strong><span class="math notranslate nohighlight">\(\operatorname{HR} = 1.60\)</span></strong>.</p></li>
+<li><p><strong>Censure</strong> : Administrative à 36 mois + perdus de vue aléatoires.</p></li>
+</ul>
+<p>Générons cet échantillon et affichons les premières lignes :</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cox_km.data_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_clinical_trial_data</span>
+
+<span class="n">df_medical</span><span class="p">,</span> <span class="n">meta_medical</span> <span class="o">=</span> <span class="n">generate_clinical_trial_data</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Description : </span><span class="si">{</span><span class="n">meta_medical</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Taux de censure observé : </span><span class="si">{</span><span class="n">meta_medical</span><span class="o">.</span><span class="n">censoring_rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vrais Hazard Ratios théoriques :"</span><span class="p">,</span> <span class="n">meta_medical</span><span class="o">.</span><span class="n">true_hazard_ratios</span><span class="p">)</span>
+<span class="n">df_medical</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Description : Essai clinique oncologique : efficacité du traitement, impact de l'âge et du stade tumoral.
+Taux de censure observé : 22.4%
+Vrais Hazard Ratios théoriques : {'treatment': 0.5000000902799808, 'age_centered': 1.399999668730341, 'tumor_stage': 1.600000593206933}
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>patient_id</th>
+      <th>treatment</th>
+      <th>age</th>
+      <th>age_centered</th>
+      <th>tumor_stage</th>
+      <th>duration</th>
+      <th>event</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>60.1</td>
+      <td>0.01</td>
+      <td>1</td>
+      <td>36.00</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>0</td>
+      <td>43.4</td>
+      <td>-1.66</td>
+      <td>1</td>
+      <td>21.48</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>1</td>
+      <td>46.3</td>
+      <td>-1.37</td>
+      <td>1</td>
+      <td>5.89</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>1</td>
+      <td>82.3</td>
+      <td>2.23</td>
+      <td>1</td>
+      <td>36.00</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>0</td>
+      <td>48.1</td>
+      <td>-1.19</td>
+      <td>1</td>
+      <td>5.73</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>6</td>
+      <td>1</td>
+      <td>50.0</td>
+      <td>-1.00</td>
+      <td>2</td>
+      <td>36.00</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>7</td>
+      <td>1</td>
+      <td>79.4</td>
+      <td>1.94</td>
+      <td>1</td>
+      <td>35.15</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>8</td>
+      <td>1</td>
+      <td>90.1</td>
+      <td>3.01</td>
+      <td>3</td>
+      <td>3.33</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="scenario-2-fiabilite-industrielle-de-roulements-mecaniques">
+<h2>Scénario 2 : Fiabilité Industrielle de Roulements Mécaniques<a class="headerlink" href="#scenario-2-fiabilite-industrielle-de-roulements-mecaniques" title="Link to this heading">¶</a></h2>
+<p>Dans cette étude de fiabilité (<span class="math notranslate nohighlight">\(N=300\)</span>), nous suivons la durée de vie (en heures de fonctionnement) de roulements de turbopompes :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stress_level</span></code> (charge mécanique) : <span class="math notranslate nohighlight">\(\beta = \log(1.80) \approx 0.588\)</span> <span class="math notranslate nohighlight">\(\implies\)</span> <strong><span class="math notranslate nohighlight">\(\operatorname{HR} = 1.80\)</span></strong> (facteur aggravant).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_centered</span></code> (température de fonctionnement) : <span class="math notranslate nohighlight">\(\beta = \log(1.50) \approx 0.405\)</span> <span class="math notranslate nohighlight">\(\implies\)</span> <strong><span class="math notranslate nohighlight">\(\operatorname{HR} = 1.50\)</span></strong> par tranche de 10°C.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">synthetic_lubricant</span></code> (lubrifiant synthétique haute performance vs standard) : <span class="math notranslate nohighlight">\(\beta = \log(0.45) \approx -0.799\)</span> <span class="math notranslate nohighlight">\(\implies\)</span> <strong><span class="math notranslate nohighlight">\(\operatorname{HR} = 0.45\)</span></strong> (-55% de risque de défaillance).</p></li>
+<li><p><strong>Censure</strong> : Fin de la campagne d’essai à 1000 heures ou maintenance préventive programmée.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cox_km.data_generators</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_industrial_reliability_data</span>
+
+<span class="n">df_indus</span><span class="p">,</span> <span class="n">meta_indus</span> <span class="o">=</span> <span class="n">generate_industrial_reliability_data</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Description : </span><span class="si">{</span><span class="n">meta_indus</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Taux de censure observé : </span><span class="si">{</span><span class="n">meta_indus</span><span class="o">.</span><span class="n">censoring_rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vrais Hazard Ratios théoriques :"</span><span class="p">,</span> <span class="n">meta_indus</span><span class="o">.</span><span class="n">true_hazard_ratios</span><span class="p">)</span>
+<span class="n">df_indus</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Description : Fiabilité industrielle de roulements sous contraintes thermomécaniques et lubrification.
+Taux de censure observé : 55.0%
+Vrais Hazard Ratios théoriques : {'stress_level': 1.8000006031762867, 'temp_centered': 1.4999998378377621, 'synthetic_lubricant': 0.449999863298018}
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>machine_id</th>
+      <th>stress_level</th>
+      <th>temperature_celsius</th>
+      <th>temp_centered</th>
+      <th>synthetic_lubricant</th>
+      <th>duration_hours</th>
+      <th>event</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>EQP-0001</td>
+      <td>-0.99</td>
+      <td>56.6</td>
+      <td>-1.34</td>
+      <td>0</td>
+      <td>1000.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>EQP-0002</td>
+      <td>-0.37</td>
+      <td>70.9</td>
+      <td>0.09</td>
+      <td>1</td>
+      <td>254.2</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>EQP-0003</td>
+      <td>1.29</td>
+      <td>72.9</td>
+      <td>0.29</td>
+      <td>0</td>
+      <td>381.1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>EQP-0004</td>
+      <td>0.19</td>
+      <td>77.1</td>
+      <td>0.71</td>
+      <td>0</td>
+      <td>469.9</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>EQP-0005</td>
+      <td>0.92</td>
+      <td>72.8</td>
+      <td>0.28</td>
+      <td>0</td>
+      <td>389.8</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>EQP-0006</td>
+      <td>0.58</td>
+      <td>86.9</td>
+      <td>1.69</td>
+      <td>0</td>
+      <td>376.1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>EQP-0007</td>
+      <td>-0.64</td>
+      <td>56.5</td>
+      <td>-1.35</td>
+      <td>0</td>
+      <td>1000.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>EQP-0008</td>
+      <td>0.54</td>
+      <td>78.8</td>
+      <td>0.88</td>
+      <td>0</td>
+      <td>557.2</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="distribution-des-durees-observees-et-evenements">
+<h2>Distribution des Durées Observées et Événements<a class="headerlink" href="#distribution-des-durees-observees-et-evenements" title="Link to this heading">¶</a></h2>
+<p>Visualisons la distribution des temps observés et la répartition des événements vs censures :</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+
+<span class="c1"># Médical</span>
+<span class="n">events_med</span> <span class="o">=</span> <span class="n">df_medical</span><span class="p">[</span><span class="n">df_medical</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"duration"</span><span class="p">]</span>
+<span class="n">censor_med</span> <span class="o">=</span> <span class="n">df_medical</span><span class="p">[</span><span class="n">df_medical</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="s2">"duration"</span><span class="p">]</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">hist</span><span class="p">([</span><span class="n">events_med</span><span class="p">,</span> <span class="n">censor_med</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#d62728"</span><span class="p">,</span> <span class="s2">"#1f77b4"</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="p">[</span><span class="s2">"Événement (décès/récidive)"</span><span class="p">,</span> <span class="s2">"Censuré (vivant/perdu)"</span><span class="p">])</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Durée de suivi (mois)"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Nombre de patients"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Essai Médical (Oncologie)"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+
+<span class="c1"># Industriel</span>
+<span class="n">events_ind</span> <span class="o">=</span> <span class="n">df_indus</span><span class="p">[</span><span class="n">df_indus</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"duration_hours"</span><span class="p">]</span>
+<span class="n">censor_ind</span> <span class="o">=</span> <span class="n">df_indus</span><span class="p">[</span><span class="n">df_indus</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="s2">"duration_hours"</span><span class="p">]</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">hist</span><span class="p">([</span><span class="n">events_ind</span><span class="p">,</span> <span class="n">censor_ind</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#ff7f0e"</span><span class="p">,</span> <span class="s2">"#2ca02c"</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="p">[</span><span class="s2">"Panne / Défaillance"</span><span class="p">,</span> <span class="s2">"Censuré (révision sans panne)"</span><span class="p">])</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Durée de fonctionnement (heures)"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Nombre d'équipements"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Fiabilité Industrielle (Roulements)"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/109bdb9bbc66472f20646e9b4c7a57fc7ce6359a2133f1989481ffe5835c2304.png" src="_images/109bdb9bbc66472f20646e9b4c7a57fc7ce6359a2133f1989481ffe5835c2304.png" />
+</div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="03_kaplan_meier.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">3. L’Estimateur de Kaplan-Meier &amp; Formule de Greenwood</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="01_concepts_survie.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">1. Fondements de l’Analyse de Survie</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Équipe R&amp;D Proba Stat
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">2. Simulation de Données Synthétiques Justifiées</a><ul>
+<li><a class="reference internal" href="#fondement-theorique-methode-d-inversion-de-bender-et-al-2005">Fondement Théorique : Méthode d’Inversion de Bender et al. (2005)</a><ul>
+<li><a class="reference internal" href="#choix-de-la-loi-de-base-de-weibull">Choix de la Loi de Base de Weibull</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#scenario-1-essai-clinique-en-oncologie">Scénario 1 : Essai Clinique en Oncologie</a></li>
+<li><a class="reference internal" href="#scenario-2-fiabilite-industrielle-de-roulements-mecaniques">Scénario 2 : Fiabilité Industrielle de Roulements Mécaniques</a></li>
+<li><a class="reference internal" href="#distribution-des-durees-observees-et-evenements">Distribution des Durées Observées et Événements</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=38b66d78"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "processEscapes": true, "processEnvironments": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

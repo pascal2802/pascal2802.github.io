@@ -1,0 +1,706 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>cox_km.kaplan_meier - Cox &amp; Kaplan-Meier : Guide Didactique</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #2b5c8f;
+  --color-brand-content: #2b5c8f;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5c92cc;
+  --color-brand-content: #5c92cc;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5c92cc;
+  --color-brand-content: #5c92cc;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Cox & Kaplan-Meier : Guide Didactique</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">Cox & Kaplan-Meier : Guide Didactique</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table des Matières</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../01_concepts_survie.html">1. Fondements de l’Analyse de Survie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../02_simulation_donnees.html">2. Simulation de Données Synthétiques Justifiées</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../03_kaplan_meier.html">3. L’Estimateur de Kaplan-Meier &amp; Formule de Greenwood</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../04_cox_hazard_ratio.html">4. Modèle de Cox, Vraisemblance Partielle &amp; Hazard Ratio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../05_validation_croisee.html">5. Validation Croisée : From-Scratch vs. Lifelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../06_api_reference.html">6. Référence de l’API Python</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for cox_km.kaplan_meier</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Estimateur non paramétrique de Kaplan-Meier, formule de Greenwood et test du Log-Rank.</span>
+
+<span class="sd">Ce module implémente de manière didactique et pas à pas :</span>
+<span class="sd">1. La décomposition de la table de survie (at-risk, events, censored).</span>
+<span class="sd">2. La probabilité conditionnelle et la fonction de survie S(t) = ∏ (1 - d_i / n_i).</span>
+<span class="sd">3. La formule de Greenwood pour la variance asymptotique de S(t).</span>
+<span class="sd">4. Les intervalles de confiance à (1 - α)% (linéaire et transformation log-log).</span>
+<span class="sd">5. Le test du Log-Rank (Mantel-Cox) comparant deux fonctions de survie.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+
+<div class="viewcode-block" id="LogRankResult">
+<a class="viewcode-back" href="../../06_api_reference.html#cox_km.kaplan_meier.LogRankResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogRankResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Résultat du test du Log-Rank comparant deux groupes.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        test_statistic: Statistique du test χ² (1 degré de liberté).</span>
+<span class="sd">        p_value: Valeur p associée sous H₀ : S_A(t) = S_B(t).</span>
+<span class="sd">        degrees_of_freedom: Nombre de degrés de liberté (1 pour 2 groupes).</span>
+<span class="sd">        observed_A: Nombre total d'événements observés dans le groupe A.</span>
+<span class="sd">        expected_A: Nombre total d'événements attendus dans le groupe A sous H₀.</span>
+<span class="sd">        observed_B: Nombre total d'événements observés dans le groupe B.</span>
+<span class="sd">        expected_B: Nombre total d'événements attendus dans le groupe B sous H₀.</span>
+<span class="sd">    """</span>
+
+    <span class="n">test_statistic</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">p_value</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">degrees_of_freedom</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">observed_A</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">expected_A</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">observed_B</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">expected_B</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="KaplanMeierEstimator">
+<a class="viewcode-back" href="../../06_api_reference.html#cox_km.kaplan_meier.KaplanMeierEstimator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KaplanMeierEstimator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Estimateur non paramétrique de Kaplan-Meier avec variance de Greenwood.</span>
+
+<span class="sd">    Exemple didactique :</span>
+<span class="sd">    --------------------</span>
+<span class="sd">    &gt;&gt;&gt; km = KaplanMeierEstimator()</span>
+<span class="sd">    &gt;&gt;&gt; km.fit(durations=[4, 5, 6, 8, 10], events=[1, 0, 1, 1, 0])</span>
+<span class="sd">    &gt;&gt;&gt; print(km.survival_table_)</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="KaplanMeierEstimator.__init__">
+<a class="viewcode-back" href="../../06_api_reference.html#cox_km.kaplan_meier.KaplanMeierEstimator.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">conf_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"log-log"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialise l'estimateur de Kaplan-Meier.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            alpha: Seuil de risque pour l'intervalle de confiance (défaut: 0.05 pour 95%).</span>
+<span class="sd">            conf_type: Type d'intervalle de confiance ('log-log' ou 'linear').</span>
+<span class="sd">                - 'log-log' : Transformation de Kalbfleisch &amp; Prentice bornée dans ]0, 1[.</span>
+<span class="sd">                - 'linear' : Intervalle standard S(t) ± z * SE(S(t)).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;</span> <span class="n">alpha</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alpha doit être compris entre 0 et 1 (reçu : </span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">conf_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"log-log"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"conf_type doit être 'log-log' ou 'linear' (reçu : </span><span class="si">{</span><span class="n">conf_type</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conf_type</span> <span class="o">=</span> <span class="n">conf_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">times_</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">survival_function_</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">confidence_interval_</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">median_survival_time_</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="KaplanMeierEstimator.fit">
+<a class="viewcode-back" href="../../06_api_reference.html#cox_km.kaplan_meier.KaplanMeierEstimator.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">durations</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+        <span class="n">events</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+        <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"KM_estimate"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KaplanMeierEstimator</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Ajuste l'estimateur de Kaplan-Meier sur les données de survie observées.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            durations: Vecteur des temps observés Y_i = min(T_i, C_i) &gt;= 0.</span>
+<span class="sd">            events: Indicateur binaire d'événement δ_i (1 si événement observé, 0 si censuré).</span>
+<span class="sd">            label: Nom de la courbe de survie pour les résultats.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            KaplanMeierEstimator: L'instance ajustée.</span>
+<span class="sd">        """</span>
+        <span class="n">durations_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">durations</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">events_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">events</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">durations_arr</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">events_arr</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"durations et events doivent avoir la même longueur."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">durations_arr</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Toutes les durées doivent être strictement positives ou nulles."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">events_arr</span><span class="p">))</span><span class="o">.</span><span class="n">issubset</span><span class="p">({</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">}):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Les événements doivent être codés par 0 (censuré) ou 1 (événement)."</span><span class="p">)</span>
+
+        <span class="n">n_total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">durations_arr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n_total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"L'échantillon ne peut pas être vide."</span><span class="p">)</span>
+
+        <span class="c1"># 1. Identifier tous les temps uniques ordonnés</span>
+        <span class="c1"># Les censures à un temps t surviennent immédiatement après les événements à ce même temps</span>
+        <span class="n">df_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"time"</span><span class="p">:</span> <span class="n">durations_arr</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">:</span> <span class="n">events_arr</span><span class="p">})</span>
+
+        <span class="c1"># Regroupement par temps</span>
+        <span class="n">grouped</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">df_raw</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"time"</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+                <span class="n">events_count</span><span class="o">=</span><span class="p">(</span><span class="s2">"event"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+                <span class="n">censored_count</span><span class="o">=</span><span class="p">(</span><span class="s2">"event"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+            <span class="p">)</span>
+            <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"time"</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">times</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">d_i</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="s2">"events_count"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">c_i</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="s2">"censored_count"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+        <span class="c1"># 2. Calcul de la population à risque n_i</span>
+        <span class="c1"># Initialement n_1 = n_total</span>
+        <span class="c1"># n_{i+1} = n_i - d_i - c_i</span>
+        <span class="n">n_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">current_n</span> <span class="o">=</span> <span class="n">n_total</span>
+        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)):</span>
+            <span class="n">n_i</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_n</span>
+            <span class="n">current_n</span> <span class="o">-=</span> <span class="n">d_i</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">+</span> <span class="n">c_i</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+
+        <span class="c1"># 3. Probabilité conditionnelle de survie : p_i = 1 - (d_i / n_i)</span>
+        <span class="n">p_i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">n_i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="p">(</span><span class="n">d_i</span> <span class="o">/</span> <span class="n">n_i</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+
+        <span class="c1"># 4. Fonction de survie de Kaplan-Meier : S(t) = ∏_{t_i &lt;= t} p_i</span>
+        <span class="c1"># Note : si d_i == 0 à un temps où seuls des individus sont censurés,</span>
+        <span class="c1"># p_i = 1 et S(t) ne saute pas</span>
+        <span class="n">survival</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="n">p_i</span><span class="p">)</span>
+
+        <span class="c1"># 5. Formule de Greenwood pour la variance :</span>
+        <span class="c1"># Var(S(t)) = S(t)² * ∑_{t_j &lt;= t, d_j &gt; 0} [ d_j / (n_j * (n_j - d_j)) ]</span>
+        <span class="c1"># Si n_j == d_j, le dénominateur s'annule (survie tombe à 0).</span>
+        <span class="n">greenwood_terms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">valid_greenwood</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_i</span> <span class="o">&gt;</span> <span class="n">d_i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d_i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">greenwood_terms</span><span class="p">[</span><span class="n">valid_greenwood</span><span class="p">]</span> <span class="o">=</span> <span class="n">d_i</span><span class="p">[</span><span class="n">valid_greenwood</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span>
+            <span class="n">n_i</span><span class="p">[</span><span class="n">valid_greenwood</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_i</span><span class="p">[</span><span class="n">valid_greenwood</span><span class="p">]</span> <span class="o">-</span> <span class="n">d_i</span><span class="p">[</span><span class="n">valid_greenwood</span><span class="p">])</span>
+        <span class="p">)</span>
+
+        <span class="n">sum_greenwood</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">greenwood_terms</span><span class="p">)</span>
+        <span class="n">variance</span> <span class="o">=</span> <span class="p">(</span><span class="n">survival</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sum_greenwood</span>
+        <span class="n">se</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">variance</span><span class="p">)</span>
+
+        <span class="c1"># 6. Intervalles de confiance à (1 - α)%</span>
+        <span class="n">z_score</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+
+        <span class="c1"># 6a. Intervalle linéaire classique S(t) ± z * SE(S(t)) tronqué dans [0, 1]</span>
+        <span class="n">ci_linear_lower</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">survival</span> <span class="o">-</span> <span class="n">z_score</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">ci_linear_upper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">survival</span> <span class="o">+</span> <span class="n">z_score</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+        <span class="c1"># 6b. Intervalle log-log (Kalbfleisch &amp; Prentice 1980, utilisé par lifelines et R)</span>
+        <span class="c1"># W(t) = log(-log(S(t)))</span>
+        <span class="c1"># Borne inf = S(t)^(exp(+z * sigma(t)))</span>
+        <span class="c1"># Borne sup = S(t)^(exp(-z * sigma(t)))</span>
+        <span class="c1"># où sigma(t) = SE(S(t)) / (S(t) * |log(S(t))|)</span>
+        <span class="n">ci_loglog_lower</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">survival</span><span class="p">)</span>
+        <span class="n">ci_loglog_upper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">survival</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">survival</span><span class="p">)):</span>
+            <span class="n">s_val</span> <span class="o">=</span> <span class="n">survival</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">if</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">s_val</span> <span class="o">&lt;</span> <span class="mf">1.0</span> <span class="ow">and</span> <span class="n">se</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">denom</span> <span class="o">=</span> <span class="n">s_val</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s_val</span><span class="p">))</span>
+                <span class="n">sigma</span> <span class="o">=</span> <span class="n">se</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">denom</span>
+                <span class="n">theta_lower</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">z_score</span> <span class="o">*</span> <span class="n">sigma</span><span class="p">)</span>
+                <span class="n">theta_upper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z_score</span> <span class="o">*</span> <span class="n">sigma</span><span class="p">)</span>
+                <span class="n">ci_loglog_lower</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">s_val</span><span class="o">**</span><span class="n">theta_lower</span>
+                <span class="n">ci_loglog_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">s_val</span><span class="o">**</span><span class="n">theta_upper</span>
+            <span class="k">elif</span> <span class="n">s_val</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">:</span>
+                <span class="n">ci_loglog_lower</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+                <span class="n">ci_loglog_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="k">else</span><span class="p">:</span>  <span class="c1"># s_val == 0.0</span>
+                <span class="n">ci_loglog_lower</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">ci_loglog_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="c1"># Choix de l'IC principal selon conf_type</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">conf_type</span> <span class="o">==</span> <span class="s2">"log-log"</span><span class="p">:</span>
+            <span class="n">ci_lower</span> <span class="o">=</span> <span class="n">ci_loglog_lower</span>
+            <span class="n">ci_upper</span> <span class="o">=</span> <span class="n">ci_loglog_upper</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ci_lower</span> <span class="o">=</span> <span class="n">ci_linear_lower</span>
+            <span class="n">ci_upper</span> <span class="o">=</span> <span class="n">ci_linear_upper</span>
+
+        <span class="c1"># 7. Construction du tableau de synthèse didactique complet</span>
+        <span class="c1"># On insère le point initial t=0 avec S(0)=1</span>
+        <span class="n">table_records</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"time"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">"n_at_risk"</span><span class="p">:</span> <span class="n">n_total</span><span class="p">,</span>
+                <span class="s2">"events"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">"censored"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">"p_conditionnelle"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"survival"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"greenwood_term"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">"sum_greenwood"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">"variance"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">"se"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">"ci_lower"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"ci_upper"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"ci_linear_lower"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"ci_linear_upper"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"ci_loglog_lower"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"ci_loglog_upper"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)):</span>
+            <span class="n">table_records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"time"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"n_at_risk"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_i</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"events"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">d_i</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"censored"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">c_i</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"p_conditionnelle"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_i</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"survival"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">survival</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"greenwood_term"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">greenwood_terms</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"sum_greenwood"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">sum_greenwood</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"variance"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">variance</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"se"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">se</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"ci_lower"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci_lower</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"ci_upper"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"ci_linear_lower"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci_linear_lower</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"ci_linear_upper"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci_linear_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"ci_loglog_lower"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci_loglog_lower</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"ci_loglog_upper"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ci_loglog_upper</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">table_records</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">times_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">survival_function_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span><span class="p">[</span><span class="s2">"survival"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">confidence_interval_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">_lower_</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span><span class="p">[</span><span class="s2">"ci_lower"</span><span class="p">],</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">_upper_</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span><span class="p">[</span><span class="s2">"ci_upper"</span><span class="p">],</span>
+            <span class="p">},</span>
+            <span class="n">index</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">times_</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># 8. Calcul de la médiane de survie (premier t où S(t) &lt;= 0.5)</span>
+        <span class="n">median_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">survival_function_</span> <span class="o">&lt;=</span> <span class="mf">0.5</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">median_idx</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">median_survival_time_</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">times_</span><span class="p">[</span><span class="n">median_idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">median_survival_time_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="KaplanMeierEstimator.predict">
+<a class="viewcode-back" href="../../06_api_reference.html#cox_km.kaplan_meier.KaplanMeierEstimator.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Évalue la probabilité de survie S(t) aux temps demandés (fonction en escalier).</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            times: Temps où évaluer la fonction de survie S(t).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            np.ndarray: Probabilités de survie S(t) correspondantes.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">survival_table_</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"L'estimateur doit être ajusté avec fit() avant d'appeler predict()."</span>
+            <span class="p">)</span>
+
+        <span class="n">eval_times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">scalar_input</span> <span class="o">=</span> <span class="n">eval_times</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="n">eval_times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">eval_times</span><span class="p">)</span>
+
+        <span class="c1"># La fonction de survie est une fonction en escalier continue à droite</span>
+        <span class="c1"># Pour chaque t demandé, S(t) = S(t_k) où t_k est le plus grand temps &lt;= t</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">eval_times</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">t_query</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">eval_times</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">t_query</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">idx_step</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">times_</span><span class="p">,</span> <span class="n">t_query</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">idx_step</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">survival_function_</span><span class="p">[</span><span class="n">idx_step</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">results</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">scalar_input</span> <span class="k">else</span> <span class="n">results</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="log_rank_test">
+<a class="viewcode-back" href="../../06_api_reference.html#cox_km.kaplan_meier.log_rank_test">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_rank_test</span><span class="p">(</span>
+    <span class="n">durations_A</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+    <span class="n">events_A</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+    <span class="n">durations_B</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+    <span class="n">events_B</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LogRankResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Effectue le test du Log-Rank (Mantel-Cox) comparant deux groupes de survie.</span>
+
+<span class="sd">    Hypothèses</span>
+<span class="sd">    ----------</span>
+<span class="sd">    - H₀ : Les fonctions de survie des deux groupes sont identiques (S_A(t) = S_B(t)).</span>
+<span class="sd">    - H₁ : Les fonctions de survie diffèrent.</span>
+
+<span class="sd">    Méthode</span>
+<span class="sd">    -------</span>
+<span class="sd">    À chaque temps unique d'événement t_i où d_i = d_1i + d_2i &gt; 0 :</span>
+
+<span class="sd">    - Espérance sous H₀ dans le groupe 1 : E_1i = n_1i * (d_i / n_i)</span>
+<span class="sd">    - Variance sous loi hypergéométrique :</span>
+<span class="sd">      V_1i = (n_1i * n_2i * d_i * (n_i - d_i)) / (n_i² * (n_i - 1))</span>
+
+<span class="sd">    Statistique de test :</span>
+<span class="sd">    χ² = (∑ (d_1i - E_1i))² / (∑ V_1i) ~ χ²(1 degré de liberté)</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        durations_A: Durées observées dans le groupe A.</span>
+<span class="sd">        events_A: Indicateurs d'événements dans le groupe A.</span>
+<span class="sd">        durations_B: Durées observées dans le groupe B.</span>
+<span class="sd">        events_B: Indicateurs d'événements dans le groupe B.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        LogRankResult: Statistique χ², p-valeur, événements observés et attendus.</span>
+<span class="sd">    """</span>
+    <span class="n">df_a</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"time"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">durations_A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="s2">"event"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">events_A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">df_b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"time"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">durations_B</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="s2">"event"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">events_B</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span>
+            <span class="s2">"group"</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+
+    <span class="n">df_pooled</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df_a</span><span class="p">,</span> <span class="n">df_b</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Identifier tous les temps uniques d'événements (d_i &gt; 0)</span>
+    <span class="n">event_times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">df_pooled</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df_pooled</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">event_times</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Aucun événement observé dans les deux groupes."</span><span class="p">)</span>
+
+    <span class="n">total_observed_A</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">total_expected_A</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">total_observed_B</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">total_expected_B</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">total_variance_A</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">event_times</span><span class="p">:</span>
+        <span class="c1"># Population à risque au temps t (durée &gt;= t)</span>
+        <span class="n">at_risk_A</span> <span class="o">=</span> <span class="p">(</span><span class="n">df_a</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">at_risk_B</span> <span class="o">=</span> <span class="p">(</span><span class="n">df_b</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">n_t</span> <span class="o">=</span> <span class="n">at_risk_A</span> <span class="o">+</span> <span class="n">at_risk_B</span>
+
+        <span class="c1"># Événements observés exactement au temps t</span>
+        <span class="n">events_t_A</span> <span class="o">=</span> <span class="p">((</span><span class="n">df_a</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">==</span> <span class="n">t</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df_a</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">events_t_B</span> <span class="o">=</span> <span class="p">((</span><span class="n">df_b</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">==</span> <span class="n">t</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df_b</span><span class="p">[</span><span class="s2">"event"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">d_t</span> <span class="o">=</span> <span class="n">events_t_A</span> <span class="o">+</span> <span class="n">events_t_B</span>
+
+        <span class="k">if</span> <span class="n">n_t</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">d_t</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="c1"># Espérance sous H₀</span>
+        <span class="n">e_t_A</span> <span class="o">=</span> <span class="n">at_risk_A</span> <span class="o">*</span> <span class="p">(</span><span class="n">d_t</span> <span class="o">/</span> <span class="n">n_t</span><span class="p">)</span>
+        <span class="n">e_t_B</span> <span class="o">=</span> <span class="n">at_risk_B</span> <span class="o">*</span> <span class="p">(</span><span class="n">d_t</span> <span class="o">/</span> <span class="n">n_t</span><span class="p">)</span>
+
+        <span class="c1"># Variance hypergéométrique</span>
+        <span class="n">v_t_A</span> <span class="o">=</span> <span class="p">(</span><span class="n">at_risk_A</span> <span class="o">*</span> <span class="n">at_risk_B</span> <span class="o">*</span> <span class="n">d_t</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_t</span> <span class="o">-</span> <span class="n">d_t</span><span class="p">))</span> <span class="o">/</span> <span class="p">((</span><span class="n">n_t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+
+        <span class="n">total_observed_A</span> <span class="o">+=</span> <span class="n">events_t_A</span>
+        <span class="n">total_expected_A</span> <span class="o">+=</span> <span class="n">e_t_A</span>
+        <span class="n">total_observed_B</span> <span class="o">+=</span> <span class="n">events_t_B</span>
+        <span class="n">total_expected_B</span> <span class="o">+=</span> <span class="n">e_t_B</span>
+        <span class="n">total_variance_A</span> <span class="o">+=</span> <span class="n">v_t_A</span>
+
+    <span class="k">if</span> <span class="n">total_variance_A</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">LogRankResult</span><span class="p">(</span>
+            <span class="n">test_statistic</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">p_value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+            <span class="n">degrees_of_freedom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">observed_A</span><span class="o">=</span><span class="n">total_observed_A</span><span class="p">,</span>
+            <span class="n">expected_A</span><span class="o">=</span><span class="n">total_expected_A</span><span class="p">,</span>
+            <span class="n">observed_B</span><span class="o">=</span><span class="n">total_observed_B</span><span class="p">,</span>
+            <span class="n">expected_B</span><span class="o">=</span><span class="n">total_expected_B</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Statistique de test χ²</span>
+    <span class="n">u_a</span> <span class="o">=</span> <span class="n">total_observed_A</span> <span class="o">-</span> <span class="n">total_expected_A</span>
+    <span class="n">chi2_stat</span> <span class="o">=</span> <span class="p">(</span><span class="n">u_a</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_variance_A</span>
+    <span class="n">p_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">chi2_stat</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">LogRankResult</span><span class="p">(</span>
+        <span class="n">test_statistic</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">chi2_stat</span><span class="p">),</span>
+        <span class="n">p_value</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">p_val</span><span class="p">),</span>
+        <span class="n">degrees_of_freedom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">observed_A</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_observed_A</span><span class="p">),</span>
+        <span class="n">expected_A</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_expected_A</span><span class="p">),</span>
+        <span class="n">observed_B</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_observed_B</span><span class="p">),</span>
+        <span class="n">expected_B</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_expected_B</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Équipe R&amp;D Proba Stat
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
